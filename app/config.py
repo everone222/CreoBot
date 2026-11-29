@@ -4,7 +4,10 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env", override=True)
+# Локально .env лежить у корені проєкту; на Render secret file монтується в /etc/secrets.
+for _env_path in (BASE_DIR / ".env", Path("/etc/secrets/.env")):
+    if _env_path.exists():
+        load_dotenv(_env_path, override=True)
 
 DATA_DIR = Path(os.getenv("DATA_DIR", BASE_DIR / "data"))
 AUDIO_DIR = DATA_DIR / "audio"
